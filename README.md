@@ -8,5 +8,5 @@
 - 😎 Character: Monogamist
 
 <!---
-Periyannan35/Periyannan35 is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Periyannan35/Periyannan35 is a ✨ special ✨ repository because its `README.md` (this file) appears on my GitHub profile.
 --->
