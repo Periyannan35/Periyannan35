@@ -139,9 +139,9 @@ My personal portfolio repository.
 ## 🤝 Connect
 
 - **GitHub:** [github.com/Periyannan35](https://github.com/Periyannan35)
-- **LinkedIn:** *Add profile URL*
+- **LinkedIn:** [https://www.linkedin.com/in/periy35/]
 - **Portfolio:** [github.com/Periyannan35/Portfolio](https://github.com/Periyannan35/Portfolio)
-- **Email:** *Add public email*
+- **Email:** periyannanmarch@gmail.com
 
 ---
 
