@@ -330,6 +330,9 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       });
     }
 
+    // Assigned once tick exists; resize uses it to repaint synchronously.
+    let drawOnce: (() => void) | null = null;
+
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const nw = Math.max(280, Math.round(rect.width));
@@ -339,11 +342,16 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       width = nw;
       height = nh;
       dpr = nextDpr;
+      // Setting canvas.width/height clears the drawing buffer. Repaint one
+      // frame immediately, otherwise a resize with animation frames paused
+      // (crawler full-page screenshots resize the viewport to stitch) leaves
+      // a blank hero even though rendering works.
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       if (gl) {
         gl.viewport(0, 0, canvas.width, canvas.height);
       }
+      drawOnce?.();
     };
 
     const pointer = {
@@ -427,12 +435,12 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
     let smoothStreak = 0;
     let lastAdaptAt = 0;
 
-    const tick = (now: number, scheduleNext = true) => {
+    const tick = (now: number, scheduleNext = true, forceDraw = false) => {
       const rawMs = Math.min(120, Math.max(4, now - lastTime));
       const dt = Math.min(0.032, Math.max(0.006, rawMs * 0.001));
       lastTime = now;
 
-      if (document.visibilityState === 'visible') {
+      if (forceDraw || document.visibilityState === 'visible') {
         if (autoAdaptRef.current && usingWebGL && !prefersReducedMotion) {
           perfElapsed += rawMs;
           perfFrames += 1;
@@ -625,6 +633,8 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       }
     };
 
+    drawOnce = () => tick(performance.now(), false, true);
+
     // Paint one settled frame synchronously so the hero is never blank while
     // waiting for the first animation frame (crawler screenshots included).
     tick(performance.now(), false);
@@ -756,7 +766,7 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 flex items-center justify-center px-4 transition-opacity duration-700 ${
-          heroPainted ? 'opacity-0' : 'opacity-100'
+          heroPainted ? 'opacity-25' : 'opacity-100'
         }`}
       >
         <span className="bg-gradient-to-b from-sky-100 via-sky-300 to-blue-500 bg-clip-text text-center font-sans text-[clamp(2.4rem,9vw,7.5rem)] font-bold uppercase leading-none tracking-[0.08em] text-transparent">
