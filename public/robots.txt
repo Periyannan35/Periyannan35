@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://periyannan35.github.io/Periyannan35/sitemap.xml

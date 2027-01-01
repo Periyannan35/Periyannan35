@@ -1,676 +1,123 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta name="google-site-verification" content="tfiZ34ag_-FrjW-_RBsmj3-0O8kKeZ4P8bTNiIA4k5I" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
-<title>Periy(Periyann35) - Portfolio</title>
-<meta name="description" content="Official portfolio of Periy(Periyannan35), engineering student and developer.">
-
-<style>
-:root {
-  --bg: #070a16;
-  --panel: rgba(255,255,255,.065);
-  --border: rgba(255,255,255,.12);
-  --text: #f4f5ff;
-  --muted: #a2a9c2;
-  --blue: #8ca9ff;
-  --cyan: #79e5ed;
-  --purple: #b69aff;
-  --radius: 24px;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  line-height: 1.65;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse at 15% 15%, #24346b55, transparent 40%),
-    radial-gradient(ellipse at 85% 30%, #482c7650, transparent 38%),
-    radial-gradient(ellipse at 50% 90%, #15546b35, transparent 45%),
-    #070a16;
-}
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  opacity: .55;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, white, transparent),
-    radial-gradient(1px 1px at 90px 80px, white, transparent),
-    radial-gradient(2px 2px at 160px 140px, #a9caff, transparent),
-    radial-gradient(1px 1px at 220px 40px, white, transparent);
-  background-size: 260px 200px;
-}
-
-a { color: inherit; text-decoration: none; }
-
-.container {
-  width: min(1120px, 90%);
-  margin: auto;
-}
-
-nav {
-  position: sticky;
-  top: 12px;
-  z-index: 10;
-  width: min(1120px, 94%);
-  margin: 12px auto 0;
-  padding: 12px 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  background: rgba(13,17,36,.75);
-  backdrop-filter: blur(24px);
-}
-
-.logo {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -.7px;
-}
-
-.logo span { color: var(--cyan); }
-
-.nav-links {
-  display: flex;
-  gap: 23px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.nav-links a:hover { color: white; }
-
-.hero {
-  min-height: 670px;
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  align-items: center;
-  gap: 40px;
-  padding: 85px 0;
-}
-
-.eyebrow {
-  color: var(--cyan);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 2.5px;
-  font-weight: 700;
-}
-
-h1 {
-  font-size: clamp(42px, 6vw, 76px);
-  line-height: 1.08;
-  letter-spacing: -3px;
-  margin: 18px 0;
-}
-
-.gradient {
-  background: linear-gradient(100deg, #9dc6ff, #bca1ff, #79e5ed);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  color: var(--muted);
-  max-width: 590px;
-  font-size: 16px;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 20px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 700;
-  border: 1px solid var(--border);
-  transition: .25s;
-}
-
-.btn.primary {
-  color: #10152a;
-  background: linear-gradient(110deg, #a6c6ff, #9ce8ed);
-  border: none;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 30px #7e9dff25;
-}
-
-.orbit-area {
-  height: 350px;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.planet {
-  width: 145px;
-  height: 145px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #d4e6ff, #7789dc 35%, #382d72 75%);
-  box-shadow: 0 0 65px #8a9cff80, inset -20px -15px 35px #090c25;
-  animation: float 5s ease-in-out infinite;
-}
-
-.orbit {
-  position: absolute;
-  width: 260px;
-  height: 100px;
-  border: 1px solid #a8baff70;
-  border-radius: 50%;
-  transform: rotate(-25deg);
-}
-
-.orbit.two {
-  width: 320px;
-  height: 145px;
-  transform: rotate(55deg);
-  border-color: #7be5ed50;
-}
-
-.orbit-dot {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  background: var(--cyan);
-  border-radius: 50%;
-  box-shadow: 0 0 20px var(--cyan);
-  top: 40px;
-  right: 45px;
-}
-
-@keyframes float {
-  50% { transform: translateY(-14px); }
-}
-
-section { padding: 75px 0; }
-
-.section-head { margin-bottom: 30px; }
-
-.section-head h2 {
-  font-size: clamp(28px, 4vw, 42px);
-  letter-spacing: -1.5px;
-}
-
-.section-head p {
-  color: var(--muted);
-  margin-top: 8px;
-  max-width: 650px;
-}
-
-.glass {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 12px 40px #00000015;
-}
-
-.about-card { padding: 30px; }
-
-.about-card p { color: var(--muted); }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.stat {
-  padding: 18px;
-  border-radius: 18px;
-  background: #ffffff08;
-  border: 1px solid var(--border);
-}
-
-.stat strong {
-  display: block;
-  font-size: 21px;
-  color: var(--cyan);
-}
-
-.stat span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.skill-card { padding: 23px; }
-
-.skill-card h3 { margin-bottom: 15px; }
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tag {
-  padding: 6px 11px;
-  font-size: 12px;
-  color: #dbe5ff;
-  background: #9cb5ff12;
-  border: 1px solid #9cb5ff25;
-  border-radius: 20px;
-}
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.project {
-  padding: 25px;
-  display: flex;
-  flex-direction: column;
-  min-height: 240px;
-}
-
-.project h3 { font-size: 20px; }
-
-.project p {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 12px 0 20px;
-}
-
-.project .tags { margin-top: auto; }
-
-.project-link {
-  color: var(--cyan);
-  font-size: 13px;
-  font-weight: 700;
-  margin-top: 18px;
-  display: inline-block;
-}
-
-.project-link:hover { text-decoration: underline; }
-
-.process {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.process-card { padding: 22px; }
-
-.process-card .number {
-  color: var(--cyan);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.process-card h3 { margin: 9px 0; }
-
-.process-card p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.contact {
-  padding: 38px;
-  text-align: center;
-}
-
-.contact p {
-  color: var(--muted);
-  margin: 12px auto 25px;
-  max-width: 550px;
-}
-
-footer {
-  padding: 30px 0;
-  border-top: 1px solid var(--border);
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media(max-width: 760px) {
-  .nav-links { display: none; }
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 75px 0 35px;
-    text-align: center;
-  }
-  .hero p { margin: auto; }
-  .actions { justify-content: center; }
-  .orbit-area { height: 280px; }
-  .skills-grid, .projects, .process {
-    grid-template-columns: 1fr;
-  }
-  .stats { grid-template-columns: 1fr; }
-  h1 { letter-spacing: -2px; }
-  section { padding: 55px 0; }
-}
-</style>
-</head>
-
-<body>
-<div class="stars"></div>
-
-<nav>
-  <a href="#" class="logo">P<span>.</span></a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <a class="btn primary" href="#contact">Let's connect ↗</a>
-</nav>
-
-<main class="container">
-
-  <header class="hero">
-    <div>
-      <div class="eyebrow">Software Engineering · Building with purpose</div>
-
-      <h1>
-        Exploring ideas.<br>
-        <span class="gradient">Engineering impact.</span>
-      </h1>
-
-      <p>
-        I'm a software developer interested in building practical,
-        meaningful technology. I enjoy understanding how systems work,
-        solving real-world problems, and turning ideas into working
-        applications.
-      </p>
-
-      <div class="actions">
-        <a class="btn primary" href="#projects">Explore my work ↗</a>
-        <a class="btn" href="https://github.com/Periyannan35" target="_blank">GitHub profile</a>
-      </div>
-    </div>
-
-    <div class="orbit-area">
-      <div class="orbit"></div>
-      <div class="orbit two"></div>
-      <div class="planet"></div>
-      <div class="orbit-dot"></div>
-    </div>
-  </header>
-
-  <section id="about" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">01 / About</div>
-      <h2>Curiosity drives engineering.</h2>
-      <p>A little about my approach to technology and development.</p>
-    </div>
-
-    <div class="glass about-card">
-      <p>
-        I am interested in software development, backend systems,
-        artificial intelligence, and solving problems through engineering.
-        My focus is not just writing code, but understanding the problem,
-        designing a sensible solution, and improving it through testing
-        and iteration.
-      </p>
-
-      <div class="stats">
-        <div class="stat">
-          <strong>Problem-first</strong>
-          <span>Understand before building</span>
-        </div>
-        <div class="stat">
-          <strong>Full-stack</strong>
-          <span>Frontend and backend interests</span>
-        </div>
-        <div class="stat">
-          <strong>Continuous</strong>
-          <span>Learning and improving</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">02 / Technical toolkit</div>
-      <h2>Tools I work with.</h2>
-      <p>Technologies and areas of development I have worked with or explored.</p>
-    </div>
-
-    <div class="skills-grid">
-      <div class="glass skill-card">
-        <h3>Frontend</h3>
-        <div class="tags">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">React</span>
-          <span class="tag">TypeScript</span>
-        </div>
-      </div>
-
-      <div class="glass skill-card">
-        <h3>Backend</h3>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">REST APIs</span>
-          <span class="tag">SQL</span>
-          <span class="tag">SQLite</span>
-        </div>
-      </div>
-
-      <div class="glass skill-card">
-        <h3>Engineering interests</h3>
-        <div class="tags">
-          <span class="tag">AI / ML</span>
-          <span class="tag">Data Processing</span>
-          <span class="tag">System Design</span>
-          <span class="tag">Git</span>
-          <span class="tag">Linux</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">03 / Selected work</div>
-      <h2>Ideas turned into projects.</h2>
-      <p>
-        A selection of projects demonstrating problem-solving,
-        application development, and experimentation.
-      </p>
-    </div>
-
-    <div class="projects">
-
-      <article class="glass project">
-        <div class="eyebrow">Featured project</div>
-        <h3>SkyFusionX</h3>
-        <p>
-          A weather intelligence platform concept focused on bringing
-          scattered weather reports together. It explores report
-          verification, trust assessment, event clustering, and data fusion.
-        </p>
-        <div class="tags">
-          <span class="tag">React</span>
-          <span class="tag">Python</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">AI</span>
-        </div>
-        <a class="project-link" href="https://github.com/Sabesh1/SkyFusionX" target="_blank">
-          View project on GitHub ↗
-        </a>
-      </article>
-
-      <article class="glass project">
-        <div class="eyebrow">Project</div>
-        <h3>KaalamSakhi</h3>
-        <p>
-          Explore this project to see its implementation, features,
-          and technical decisions.
-        </p>
-        <div class="tags">
-          <span class="tag">Software Development</span>
-          <span class="tag">Problem Solving</span>
-        </div>
-        <a class="project-link" href="https://github.com/Periyannan35" target="_blank">
-          Explore GitHub ↗
-        </a>
-      </article>
-
-      <article class="glass project">
-        <div class="eyebrow">Project</div>
-        <h3>GitUpX</h3>
-        <p>
-          A project exploring safer code publishing and awareness
-          around accidental exposure of sensitive information.
-        </p>
-        <div class="tags">
-          <span class="tag">Git</span>
-          <span class="tag">Developer Tools</span>
-        </div>
-        <a class="project-link" href="https://github.com/Periyannan35" target="_blank">
-          Explore GitHub ↗
-        </a>
-      </article>
-
-      <article class="glass project">
-        <div class="eyebrow">Learning project</div>
-        <h3>Machine Learning Experiments</h3>
-        <p>
-          Practical exploration of machine learning concepts,
-          algorithms, and implementation through coding exercises.
-        </p>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">Machine Learning</span>
-        </div>
-        <a class="project-link" href="https://github.com/Periyannan35" target="_blank">
-          Explore GitHub ↗
-        </a>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">04 / My approach</div>
-      <h2>How I approach a problem.</h2>
-    </div>
-
-    <div class="process">
-      <div class="glass process-card">
-        <div class="number">01 — UNDERSTAND</div>
-        <h3>Find the real problem</h3>
-        <p>Understand the users, constraints, and purpose before choosing a solution.</p>
-      </div>
-
-      <div class="glass process-card">
-        <div class="number">02 — ENGINEER</div>
-        <h3>Build thoughtfully</h3>
-        <p>Break complex ideas into manageable components and develop iteratively.</p>
-      </div>
-
-      <div class="glass process-card">
-        <div class="number">03 — IMPROVE</div>
-        <h3>Test and refine</h3>
-        <p>Validate the result, identify weaknesses, and improve reliability.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="reveal">
-    <div class="glass contact">
-      <div class="eyebrow">05 / Contact</div>
-      <h2>Let's build something meaningful.</h2>
-      <p>
-        Open to connecting with developers, engineers, and teams
-        working on interesting technology and real-world problems.
-      </p>
-
-      <div class="actions" style="justify-content:center">
-        <a class="btn primary" href="mailto:periyannanmarch@gmail.com">
-          Send an email ↗
-        </a>
-        <a class="btn" href="https://www.linkedin.com/in/periy35/" target="_blank">
-          LinkedIn ↗
-        </a>
-        <a class="btn" href="https://github.com/Periyannan35" target="_blank">
-          GitHub ↗
-        </a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  Designed with curiosity · Built with code · <span id="year"></span>
-</footer>
-
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
-</script>
-
-</body>
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="tfiZ34ag_-FrjW-_RBsmj3-0O8kKeZ4P8bTNiIA4k5I" />
+    <title>Periyannan M (Periy) — Portfolio | AI/ML &amp; Full-Stack</title>
+    <meta
+      name="description"
+      content="Official portfolio of Periyannan M (Periy / Periyannan35) — AI/ML Engineer &amp; Full-Stack Developer building neural networks, Web Audio DSP, and web systems."
+    />
+    <meta
+      name="keywords"
+      content="Periy, Periyannan, Periyannan M, Periyannan35, Periy Portfolio, Periyannan Portfolio, AI/ML Engineer, Full-Stack Developer, Data Science, Portfolio"
+    />
+    <meta name="author" content="Periyannan M" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#02040a" />
+    <link rel="canonical" href="https://periyannan35.github.io/Periyannan35/" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Periyannan Portfolio" />
+    <meta property="og:url" content="https://periyannan35.github.io/Periyannan35/" />
+    <meta property="og:title" content="Periyannan M (Periy) — Portfolio | AI/ML &amp; Full-Stack" />
+    <meta
+      property="og:description"
+      content="Official portfolio of Periyannan M (Periy / Periyannan35) — AI/ML Engineer &amp; Full-Stack Developer building neural networks, Web Audio DSP, and web systems."
+    />
+    <meta property="og:image" content="https://periyannan35.github.io/Periyannan35/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="Periyannan M — AI/ML Engineer, Data Science &amp; Full-Stack Portfolio" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Periyannan M (Periy) — Portfolio | AI/ML &amp; Full-Stack" />
+    <meta
+      name="twitter:description"
+      content="Official portfolio of Periyannan M (Periy / Periyannan35) — AI/ML Engineer &amp; Full-Stack Developer building neural networks, Web Audio DSP, and web systems."
+    />
+    <meta name="twitter:image" content="https://periyannan35.github.io/Periyannan35/og-preview.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org Structured Data for Google Knowledge Graph & branded search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://periyannan35.github.io/Periyannan35/#person",
+            "name": "Periyannan M",
+            "alternateName": ["Periy", "Periyannan", "Periyannan35", "periy35"],
+            "url": "https://periyannan35.github.io/Periyannan35/",
+            "jobTitle": "AI/ML Engineer & Full-Stack Developer",
+            "description": "B.Tech AI & Data Science undergraduate building production neural networks, zero-dependency Web Audio DSP, and deterministic FastAPI & Next.js systems.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "Tamil Nadu",
+              "addressCountry": "IN"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "V. S. B. Engineering College, Karur"
+            },
+            "knowsAbout": [
+              "Artificial Intelligence",
+              "Machine Learning",
+              "Data Science",
+              "Full-Stack Web Development",
+              "Web Audio DSP",
+              "FastAPI",
+              "Next.js",
+              "TypeScript",
+              "Python"
+            ],
+            "sameAs": [
+              "https://github.com/Periyannan35",
+              "https://www.linkedin.com/in/periy35",
+              "https://periyannan35.github.io/Perit/",
+              "https://kaalam-sakhi.vercel.app",
+              "https://gitupx.vercel.app",
+              "https://pycmind.vercel.app"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://periyannan35.github.io/Periyannan35/#website",
+            "url": "https://periyannan35.github.io/Periyannan35/",
+            "name": "Periyannan Portfolio",
+            "alternateName": [
+              "Periy Portfolio",
+              "Periyannan M Portfolio",
+              "Periyannan35 Portfolio"
+            ],
+            "description": "Official portfolio of Periyannan M (Periy / Periyannan35) — AI/ML Engineer & Full-Stack Developer building neural networks, Web Audio DSP, and web systems.",
+            "author": { "@id": "https://periyannan35.github.io/Periyannan35/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "url": "https://periyannan35.github.io/Periyannan35/",
+            "name": "Periyannan M (Periy) — Official Portfolio",
+            "mainEntity": { "@id": "https://periyannan35.github.io/Periyannan35/#person" },
+            "isPartOf": { "@id": "https://periyannan35.github.io/Periyannan35/#website" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#020308] text-slate-100 antialiased selection:bg-sky-400/25 selection:text-sky-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
