@@ -772,7 +772,7 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
     return (
       <section
         id="screen-hero"
-        className="snap-screen relative flex h-[100dvh] min-h-[540px] w-full flex-col items-center justify-center overflow-hidden px-4 text-center"
+        className="relative flex min-h-[560px] w-full flex-col items-center justify-center overflow-hidden px-4 py-28 text-center"
       >
         <h1 className="sr-only">Periyannan M (Periy) — AI/ML Engineer &amp; Full-Stack Portfolio</h1>
         <div
@@ -813,7 +813,7 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 flex items-center justify-center px-4 transition-opacity duration-700 ${
-          heroPainted ? 'opacity-40' : 'opacity-100'
+          heroPainted ? 'opacity-0' : 'opacity-100'
         }`}
       >
         <span className="text-center font-sans text-[clamp(2.4rem,9vw,7.5rem)] font-bold uppercase leading-none tracking-[0.08em] text-sky-200">
