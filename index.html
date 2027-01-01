@@ -3,6 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Device-first render mode: probe GPU/capability before anything heavy
+         loads, so crawlers and GPU-less devices get a static hero that
+         actually renders, weak devices get lite 2D, capable devices full. -->
+    <script>
+      (function () {
+        var mode = 'static';
+        try {
+          var canvas = document.createElement('canvas');
+          var gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+          if (gl) {
+            var renderer = '';
+            var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+            if (dbg) renderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+            var software = /swiftshader|llvmpipe|software|angle \(google/i.test(renderer);
+            var cores = navigator.hardwareConcurrency || 8;
+            var memory = navigator.deviceMemory || 8;
+            var saveData = !!(navigator.connection && navigator.connection.saveData);
+            if (software) mode = 'static';
+            else if (cores <= 4 || memory <= 4 || saveData) mode = 'lite';
+            else mode = 'full';
+            var lose = gl.getExtension('WEBGL_lose_context');
+            if (lose) lose.loseContext();
+          }
+        } catch (e) {
+          mode = 'static';
+        }
+        document.documentElement.dataset.renderMode = mode;
+      })();
+    </script>
     <meta name="google-site-verification" content="tfiZ34ag_-FrjW-_RBsmj3-0O8kKeZ4P8bTNiIA4k5I" />
     <title>Periyannan M (Periy) — Portfolio | AI/ML &amp; Full-Stack</title>
     <meta
@@ -117,7 +146,15 @@
     </script>
   </head>
   <body class="bg-[#020308] text-slate-100 antialiased selection:bg-sky-400/25 selection:text-sky-100">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Instant static hero: painted before JS loads, replaced by React.
+           On static-mode devices React renders this same hero permanently. -->
+      <main style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:96px 24px;text-align:center;background:radial-gradient(ellipse 100% 85% at 24% 18%,#10326e 0%,#07193c 42%,#02040a 86%);font-family:system-ui,sans-serif;">
+        <div style="font-size:clamp(2.4rem,9vw,7.5rem);font-weight:700;letter-spacing:.08em;line-height:1;color:#bae6fd;">PERIYANNAN</div>
+        <p style="margin:0;color:#e2e8f0;font-size:15px;">Periyannan M — AI/ML + Full-Stack</p>
+        <p style="margin:0;color:#94a3b8;font-size:13px;">B.Tech AI &amp; DS · V. S. B. Engineering College, Karur</p>
+      </main>
+    </div>
     <noscript>
       <main style="max-width: 720px; margin: 0 auto; padding: 96px 24px; font-family: system-ui, sans-serif;">
         <h1>Periyannan M (Periy) — AI/ML Engineer &amp; Full-Stack Developer</h1>
