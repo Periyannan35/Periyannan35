@@ -82,6 +82,7 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
           alpha: true,
           antialias: false,
           premultipliedAlpha: true,
+          preserveDrawingBuffer: true,
         });
         if (!probeGl || probeGl.isContextLost()) return false;
         const compileProbe = (type: number, src: string) => {
@@ -115,7 +116,15 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
     };
 
     const rawGl = probeWebGL()
-      ? canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true })
+      ? // preserveDrawingBuffer keeps the last frame available to screenshot
+        // compositors (Search Console's rendered screenshot captured a blank
+        // canvas without it, even though WebGL was running).
+        canvas.getContext('webgl', {
+          alpha: true,
+          antialias: false,
+          premultipliedAlpha: true,
+          preserveDrawingBuffer: true,
+        })
       : null;
     let gl: WebGLRenderingContext | null = rawGl;
     let ctx2d: CanvasRenderingContext2D | null = null;
@@ -766,10 +775,10 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 flex items-center justify-center px-4 transition-opacity duration-700 ${
-          heroPainted ? 'opacity-25' : 'opacity-100'
+          heroPainted ? 'opacity-40' : 'opacity-100'
         }`}
       >
-        <span className="bg-gradient-to-b from-sky-100 via-sky-300 to-blue-500 bg-clip-text text-center font-sans text-[clamp(2.4rem,9vw,7.5rem)] font-bold uppercase leading-none tracking-[0.08em] text-transparent">
+        <span className="text-center font-sans text-[clamp(2.4rem,9vw,7.5rem)] font-bold uppercase leading-none tracking-[0.08em] text-sky-200">
           {textValue}
         </span>
       </div>
