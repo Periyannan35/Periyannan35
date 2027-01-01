@@ -130,6 +130,7 @@ export default function App() {
   // Enable exact 1-scroll = 1-screen vertical snapping on both Projects and About views
   useEffect(() => {
     const shouldSnap =
+      getRenderMode() !== 'static' &&
       (activeView === 'projects' || activeView === 'about') &&
       !activeProject &&
       !paletteOpen &&
