@@ -1,6 +1,7 @@
 import { ChevronDown, Image as ImageIcon, RotateCcw, SlidersHorizontal, Sparkles, Type, X } from 'lucide-react';
 import { type ChangeEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { PROFILE } from '../data/portfolio';
+import { getRenderMode } from '../lib/renderMode';
 import {
   FRAG_SRC,
   getAdaptiveConfig,
@@ -20,6 +21,7 @@ export type { ParticleTunerConfig };
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
 export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
+  const renderMode = getRenderMode();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -115,7 +117,8 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       }
     };
 
-    const rawGl = probeWebGL()
+    // Lite devices skip WebGL entirely and use the 2D particle path.
+    const rawGl = renderMode === 'full' && probeWebGL()
       ? // preserveDrawingBuffer keeps the last frame available to screenshot
         // compositors (Search Console's rendered screenshot captured a blank
         // canvas without it, even though WebGL was running).
@@ -762,6 +765,41 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
     setTextValue('PERIYANNAN');
     setInputDraft('PERIYANNAN');
   };
+
+  // Static mode (no GPU / software renderer / crawler): no canvas at all,
+  // just the wordmark and bio as plain HTML that always renders.
+  if (renderMode === 'static') {
+    return (
+      <section
+        id="screen-hero"
+        className="snap-screen relative flex h-[100dvh] min-h-[540px] w-full flex-col items-center justify-center overflow-hidden px-4 text-center"
+      >
+        <h1 className="sr-only">Periyannan M (Periy) — AI/ML Engineer &amp; Full-Stack Portfolio</h1>
+        <div
+          aria-hidden="true"
+          className="font-sans text-[clamp(2.4rem,9vw,7.5rem)] font-bold uppercase leading-none tracking-[0.08em] text-sky-200"
+        >
+          {textValue}
+        </div>
+        <p className="mt-5 font-mono text-sm text-slate-200">
+          {PROFILE.name} — AI/ML + Full-Stack
+        </p>
+        <p className="mt-2 font-mono text-xs text-slate-400">
+          experience — InternCircle · Infosys · Novitech
+        </p>
+        <p className="mt-2 font-mono text-xs text-slate-400">
+          B.Tech AI &amp; DS — V. S. B. Engineering
+        </p>
+        <a
+          href="#screen-perit"
+          className="mt-10 inline-flex items-center gap-2 text-sm font-medium tracking-[0.14em] text-slate-200 transition-colors hover:text-sky-200"
+        >
+          <ChevronDown className="chevron-bob h-4 w-4 text-sky-300" />
+          <span>view project</span>
+        </a>
+      </section>
+    );
+  }
 
   return (
     <section
