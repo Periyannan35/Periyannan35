@@ -20,6 +20,7 @@ import { ResumeModal } from './components/ResumeModal';
 import { SiteFooter } from './components/SiteFooter';
 import { FEATURED_PROJECTS, type FeaturedProject } from './data/portfolio';
 import { parseHashRoute, pushHash, setHashSilently } from './lib/hashRoute';
+import { getRenderMode } from './lib/renderMode';
 
 const PROJECT_SCREENS = [
   { id: 'screen-hero', label: 'Intro' },
@@ -275,8 +276,8 @@ export default function App() {
   return (
     <div id="top" className="isolate relative min-h-screen text-slate-100">
       <CosmicBackground />
-      <LiquidFluidOverlay />
-      <CustomCursor />
+      {getRenderMode() === 'full' && <LiquidFluidOverlay />}
+      {getRenderMode() === 'full' && <CustomCursor />}
 
       <Navbar
         activeView={activeView}
