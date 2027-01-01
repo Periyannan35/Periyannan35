@@ -33,6 +33,8 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
   const [uploadedImg, setUploadedImg] = useState<HTMLImageElement | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [renderFallback, setRenderFallback] = useState(false);
+  const [heroPainted, setHeroPainted] = useState(false);
+  const heroPaintedRef = useRef(false);
 
   const configRef = useRef<ParticleTunerConfig>(config);
   const autoAdaptRef = useRef(true);
@@ -67,7 +69,54 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
     if (!canvas || !container) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const rawGl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
+
+    // Probe WebGL on a throwaway canvas first. A canvas that has handed out a
+    // WebGL context can never hand out a 2D one, so claiming the real canvas
+    // before knowing shader setup works (GPU-less renderers like Googlebot's
+    // can create a context yet fail to compile/link) would lock out the 2D
+    // particle fallback and leave the hero permanently blank.
+    const probeWebGL = (): boolean => {
+      try {
+        const probe = document.createElement('canvas');
+        const probeGl = probe.getContext('webgl', {
+          alpha: true,
+          antialias: false,
+          premultipliedAlpha: true,
+        });
+        if (!probeGl || probeGl.isContextLost()) return false;
+        const compileProbe = (type: number, src: string) => {
+          const shader = probeGl.createShader(type);
+          if (!shader) return null;
+          probeGl.shaderSource(shader, src);
+          probeGl.compileShader(shader);
+          if (!probeGl.getShaderParameter(shader, probeGl.COMPILE_STATUS)) {
+            probeGl.deleteShader(shader);
+            return null;
+          }
+          return shader;
+        };
+        const probeVs = compileProbe(probeGl.VERTEX_SHADER, VERT_SRC);
+        const probeFs = compileProbe(probeGl.FRAGMENT_SHADER, FRAG_SRC);
+        if (!probeVs || !probeFs) return false;
+        const probeProgram = probeGl.createProgram();
+        if (!probeProgram) return false;
+        probeGl.attachShader(probeProgram, probeVs);
+        probeGl.attachShader(probeProgram, probeFs);
+        probeGl.linkProgram(probeProgram);
+        const linked = Boolean(probeGl.getProgramParameter(probeProgram, probeGl.LINK_STATUS));
+        probeGl.deleteProgram(probeProgram);
+        probeGl.deleteShader(probeVs);
+        probeGl.deleteShader(probeFs);
+        probeGl.getExtension('WEBGL_lose_context')?.loseContext();
+        return linked;
+      } catch {
+        return false;
+      }
+    };
+
+    const rawGl = probeWebGL()
+      ? canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true })
+      : null;
     let gl: WebGLRenderingContext | null = rawGl;
     let ctx2d: CanvasRenderingContext2D | null = null;
     let usingWebGL = Boolean(gl);
@@ -223,7 +272,10 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
             sizeArr[i] = prevSize[i];
             seedArr[i] = prevSeed[i];
           } else {
-            const spread = buffersInitialized ? 0.08 : 0.45;
+            // Start essentially on the glyphs so the very first frame already
+            // reads as the wordmark (crawler screenshots, slow devices),
+            // instead of a diffuse cloud that takes seconds to settle.
+            const spread = buffersInitialized ? 0.08 : 0.03;
             posArr[i3] = p.x + (Math.random() - 0.5) * spread;
             posArr[i3 + 1] = p.y + (Math.random() - 0.5) * (spread * 0.78);
             posArr[i3 + 2] = p.z + (Math.random() - 0.5) * spread;
@@ -375,7 +427,7 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
     let smoothStreak = 0;
     let lastAdaptAt = 0;
 
-    const tick = (now: number) => {
+    const tick = (now: number, scheduleNext = true) => {
       const rawMs = Math.min(120, Math.max(4, now - lastTime));
       const dt = Math.min(0.032, Math.max(0.006, rawMs * 0.001));
       lastTime = now;
@@ -538,6 +590,10 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
           gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
           gl.bufferSubData(gl.ARRAY_BUFFER, 0, posArr);
           gl.drawArrays(gl.POINTS, 0, count);
+          if (!heroPaintedRef.current) {
+            heroPaintedRef.current = true;
+            setHeroPainted(true);
+          }
         } else if (ctx2d) {
           ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx2d.clearRect(0, 0, width, height);
@@ -557,12 +613,21 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
             ctx2d.arc(sx, sy, rad, 0, Math.PI * 2);
             ctx2d.fill();
           }
+          if (!heroPaintedRef.current) {
+            heroPaintedRef.current = true;
+            setHeroPainted(true);
+          }
         }
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (scheduleNext) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
+    // Paint one settled frame synchronously so the hero is never blank while
+    // waiting for the first animation frame (crawler screenshots included).
+    tick(performance.now(), false);
     rafId = window.requestAnimationFrame(tick);
 
     const observer = new ResizeObserver(() => {
@@ -571,6 +636,15 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
     });
     observer.observe(container);
 
+    const handleContextLost = (e: Event) => {
+      // Keep the static wordmark visible if the GPU context dies mid-session;
+      // this canvas can no longer switch to a 2D context.
+      e.preventDefault();
+      heroPaintedRef.current = false;
+      setHeroPainted(false);
+      setRenderFallback(true);
+    };
+    canvas.addEventListener('webglcontextlost', handleContextLost);
     canvas.addEventListener('pointermove', handlePointerMove);
     canvas.addEventListener('pointerdown', handlePointerDown);
     window.addEventListener('pointerup', handlePointerUp);
@@ -583,6 +657,7 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       window.cancelAnimationFrame(rafId);
       window.cancelAnimationFrame(resizeRafId);
       observer.disconnect();
+      canvas.removeEventListener('webglcontextlost', handleContextLost);
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointerup', handlePointerUp);
@@ -675,6 +750,20 @@ export function ParticleTunerHero({ isScrolled }: { isScrolled: boolean }) {
       ref={containerRef}
       className="snap-screen relative flex h-[100dvh] min-h-[540px] w-full flex-col justify-end overflow-hidden"
     >
+      {/* Static wordmark shown until the particle canvas paints its first
+          frame, and kept if WebGL/2D rendering is unavailable, so the hero
+          is never blank for crawlers or GPU-less devices. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center px-4 transition-opacity duration-700 ${
+          heroPainted ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <span className="bg-gradient-to-b from-sky-100 via-sky-300 to-blue-500 bg-clip-text text-center font-sans text-[clamp(2.4rem,9vw,7.5rem)] font-bold uppercase leading-none tracking-[0.08em] text-transparent">
+          {textValue}
+        </span>
+      </div>
+
       <canvas
         ref={canvasRef}
         aria-label="Interactive WebGL particle sculpture — click to bounce, drag to draw, double click to pop"
