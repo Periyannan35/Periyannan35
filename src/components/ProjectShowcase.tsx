@@ -69,6 +69,9 @@ function TiltFlipCard({
             <img
               src={project.image}
               alt={project.imageAlt}
+              width={960}
+              height={717}
+              decoding="async"
               referrerPolicy="no-referrer"
               onError={() => setFailed(true)}
               className="h-full w-full object-cover"

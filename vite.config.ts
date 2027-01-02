@@ -52,6 +52,7 @@ export default defineConfig(({mode}) => {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
+    "require-trusted-types-for 'script'",
   ].join('; ');
 
   return {
